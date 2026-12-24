@@ -1,0 +1,214 @@
+/* Shared material and ambient light. Keep solid surfaces for text editors. */
+:root {
+  --ground:#ebeff3;
+  --sky:radial-gradient(ellipse 80% 92% at -5% 0%,oklch(80% .023 250) 5%,transparent 89%),radial-gradient(ellipse 75% 97% at 110% 10%,oklch(88% .018 215) 10%,transparent 90%),linear-gradient(155deg,oklch(97% .006 260) 38%,oklch(80% .023 250));
+  --glass-bg:rgb(255 255 255 / var(--panel-alpha,.30));
+  --glass-bg-strong:rgb(251 253 255 / .84);
+  --glass-border:#ffffffb8;
+  --glass-thumb:#ffffffca;
+  --edge:#ffffffed;
+  --glint:#ffffff54;
+  --shade:#17212419;
+  --ink:#202326;
+  --ink-2:#404547;
+  --ink-3:#50585b;
+  --accent:oklch(45% .11 250);
+  --accent-hover:var(--accent);
+  --accent-soft:color-mix(in oklch,var(--accent) 10%,transparent);
+  --sunk:#5062980e;
+  --rim:#ffffffed;
+  --lip:#171f2329;
+  --sheen:#ffffff82;
+  --glass-shadow-sm:inset 0 1px 1px var(--edge),0 3px 12px var(--shade);
+  --glass-shadow:var(--glass-shadow-sm),0 15px 40px -17px var(--shade);
+}
+:root[data-theme=dark] {
+  --ground:#181e24;
+  --sky:radial-gradient(ellipse 80% 92% at -5% 0%,#506173,transparent 89%),radial-gradient(ellipse 75% 97% at 110% 10%,#394850,transparent 90%),linear-gradient(155deg,#14191e 38%,#34404b);
+  --glass-bg:rgb(11 17 23 / var(--panel-alpha,.30));
+  --glass-bg-strong:rgb(26 33 40 / .9);
+  --glass-border:#e4f1ff30;
+  --glass-thumb:#ffffff21;
+  --edge:#ffffff33;
+  --glint:#ebfaff22;
+  --shade:#02071252;
+  --ink-2:#ced9ea;
+  --ink-3:#afbed4;
+  --accent:#b8d5ee;
+  --sunk:#c4ddff12;
+  --rim:#ffffff91;
+  --lip:#030e3140;
+  --sheen:#daeaff36;
+}
+/* Keep a single viewport-sized wallpaper texture below the scrolling content. */
+.app{background:transparent;isolation:isolate}
+.app::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  transform:translateZ(0);
+  background:linear-gradient(var(--wash),var(--wash)),var(--sky);
+}
+.top-dock{background:linear-gradient(color-mix(in srgb,var(--ground) 50%,transparent),transparent)}
+:is(.card,.read-pane,.kpi-card,.spec-card,.pub-card,.stile,.sp-panel,.sp-doc-card,.pc,.pj-stats a),
+:is(.modal-box,.cmdk-box,.lg-menu,.pop,.wendy-drawer,.pj-more>div,#read-options>div){
+  background:linear-gradient(138deg,var(--glint),transparent 38%,transparent 76%,var(--shade) 155%),var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:22px;
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+:is(.modal-box,.cmdk-box,.lg-menu,.pop,.wendy-drawer,.pj-more>div,#read-options>div){
+  background:var(--glass-bg-strong);
+  box-shadow:var(--glass-shadow),0 20px 60px #08123424;
+}
+:is(.lg-menu,.pop,.pj-more>div,#read-options>div){border-radius:15px}
+.modal-bg{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lg-pill,.lg-island,.lg-subbar{box-shadow:var(--glass-shadow)}
+.lg-tab.on,.lg-subtab.on{color:var(--accent)}
+.btn:not(.primary,.good,.danger,.ghost),.bd-links a,.seg,.es-switch,.read-switch{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow-sm);
+}
+.btn{border-radius:99px;transition:transform .24s var(--spring),box-shadow .2s}
+.btn.primary{background:linear-gradient(145deg,#426f96,#155081);border-color:#245581;color:white;box-shadow:inset 0 1px #ffffff50,0 5px 14px var(--lip)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--glass-shadow)}
+.btn:active:not(:disabled){transform:scale(.96)}
+.bd-card button.bd-add{border-radius:50%}
+.bd-grid .card:focus-within,.bd-grid .card:hover{z-index:2}
+.bd-grid:not(.bd-full) #es-msg:empty{display:none}
+.bd-grid.stacked{grid-auto-rows:1px;row-gap:0;align-items:start}
+@media(prefers-reduced-motion:reduce){
+  .btn,.lg-thumb,.lg-sub-thumb,.lg-tab,.lg-btn{transition:none;transform:none}
+}
+/* WebKit: bend the wallpaper at the rim only, leaving text undistorted. */
+  :is(.card,.read-pane,.lg-island,.lg-pill,.lg-subbar,.kpi-card,.spec-card,.sp-panel,.pub-card,.pj-stats a){
+    box-shadow:inset 0 1.5px 1px var(--rim),inset 1px 0 2px var(--sheen),
+      inset -2px -3px 4px var(--sheen),inset 0 -5px 9px -5px var(--lip),
+      0 0 0 .6px var(--lip),0 5px 12px -5px var(--lip),0 16px 32px -14px var(--shade);
+    -webkit-backdrop-filter:blur(var(--panel-blur,5px)) saturate(110%);
+    backdrop-filter:blur(var(--panel-blur,5px)) saturate(110%);
+  }
+  .bd-grid .card,.lg-brand,.lg-btn,.read-pane{position:relative}
+  :is(.bd-grid .card,.read-pane,.lg-island,.lg-pill,.lg-subbar)::after{
+    content:"";position:absolute;inset:-1px;pointer-events:none;
+    padding:2px;border-radius:inherit;
+    background:radial-gradient(145px circle at var(--gx,15%) var(--gy,0%),white,transparent),
+      linear-gradient(138deg,var(--rim),transparent 20%,var(--sheen) 39%,transparent 51%,var(--rim) 84%,transparent),
+      var(--sheen);
+    background-position:center;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+  }
+  .bd-grid .card{border-radius:26px}
+  .bd-grid .card::after{padding:3px;opacity:.83}
+  .bd-grid .card:hover::after{opacity:1}
+  .read-pane,.lg-menu,.pop,.modal-box,.cmdk-box,.wendy-drawer,.pj-more>div,#read-options>div{background:var(--glass-bg-strong)}
+  .btn:not(.primary,.good,.danger,.ghost),.seg,.es-switch,.read-switch{box-shadow:inset 0 1px var(--rim),inset 0 -2px 3px var(--sheen),0 3px 9px var(--shade)}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root,:root[data-theme=dark]{--glass-bg:var(--surface);--glass-bg-strong:var(--surface);--sky:var(--ground);--glint:transparent}
+
+  :is(.bd-grid .card,.read-pane,.lg-island,.lg-pill,.lg-subbar)::after{display:none}
+}
+/* Preserve navigation contrast when dense rows scroll behind the dock. */
+.top-dock :is(.lg-island,.lg-pill,.lg-subbar){
+  background-color:color-mix(in srgb,var(--glass-bg-strong) 78%,var(--glass-bg));
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  backdrop-filter:blur(16px) saturate(135%);
+}
+
+.lg-thumb,.lg-sub-thumb{
+  background:linear-gradient(155deg,var(--sheen),transparent 65%),var(--glass-thumb);
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 -2px 3px var(--sheen),0 1px 5px var(--lip);
+}
+.glass-drag{
+  position:fixed;left:0;top:0;pointer-events:none;z-index:1000;
+  font-size:14px;font-weight:600;color:var(--ink);padding:10px 18px;
+  background:var(--glass-bg-strong);border:1px solid var(--rim);border-radius:24px;
+  box-shadow:var(--glass-shadow),0 10px 24px var(--lip);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.bd-grid .card.org-target{outline-offset:3px;outline-color:var(--accent)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .bd-grid .card{transition:translate .2s ease}
+  .bd-grid .card:hover:not(.org-dragging){translate:0 -2px;box-shadow:inset 0 2px 2px var(--rim),inset 0 -3px 5px var(--sheen),0 9px 24px -9px var(--lip),0 16px 34px -12px var(--shade)}
+  .bd-grid .card.org-dragging{translate:0 -5px;opacity:.72}
+}
+@media(prefers-reduced-motion:reduce){
+  .modal-box,.cmdk-box,.page>*,.lg-thumb,.lg-sub-thumb{transition:none!important;animation:none!important}
+}
+
+.bd-card{--tint:var(--accent)}
+.bd-card h2 .i,.bd-card a:not(header a):not(.bd-med a){color:var(--accent)}
+:root{--wash:rgb(255 255 255 / var(--wash-alpha,0))}
+:root[data-theme=dark]{--wash:rgb(0 0 0 / var(--wash-alpha,0))}
+:root[data-wall] .app::before{
+  background:linear-gradient(var(--wash),var(--wash)),linear-gradient(var(--base-tint,transparent),var(--base-tint,transparent)),var(--wall) center / cover;
+
+}
+:root[data-theme=dark][data-wall=preset] .app{--base-tint:#10171fba}
+:root[data-theme=light][data-wall=ink] .app{--base-tint:#f2f6fab8}
+:root[data-wall=photo] .top-dock{background:transparent}
+/* Show the live background without the normal modal scrim or blur. */
+.modal-bg.wall-preview{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.wall-preview .modal-box{background:var(--glass-bg-strong);box-shadow:0 18px 70px #10192652}
+.wall-line output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.wall-line input[type=range]{accent-color:var(--accent)}
+.wall-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wall-grid button{border:1px solid var(--line);background:var(--glass-bg);padding:4px 4px 8px;border-radius:15px;color:var(--ink);font:inherit;font-size:13px}
+.wall-grid button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.wall-grid i{display:block;height:76px;border-radius:11px;margin-bottom:7px;background-position:center;background-size:cover}
+.wall-line{display:flex;align-items:center;gap:12px;margin-top:17px;flex-wrap:wrap;font-size:13px}
+.wall-line input{accent-color:var(--accent);flex:1;min-width:80px}
+.wall-note{color:var(--ink-2);font-size:12px;margin-top:12px}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root[data-wall] .app::before{background:var(--ground)}}
+
+/* Native system Latin and PingFang Chinese. Leave code and editors' font choices intact. */
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --ink:#102954;--ink-2:#20385f;--ink-3:#33496c;--accent:#0649a8;
+  --type-halo:#ffffffa6;
+}
+:root[data-theme=dark]{
+  --ink:#eef7ff;--ink-2:#daebff;--ink-3:#c6def8;
+  --type-halo:#000c;
+}
+.card{color:var(--ink)}
+body{font-weight:500;-webkit-font-smoothing:auto}
+.bd-title h1,.bd-card h2,.es-head h2{letter-spacing:normal;font-weight:700}
+.bd-title p{font-size:14px;font-weight:550}
+.bd-card h2,.es-head h2{font-size:18px}
+.bd-item,.bd-card .pj-title,.bd-library,.es-line strong{font-size:15px}
+.bd-card .bd-edit,.bd-card .pj-title,.bd-library{font-weight:600}
+.bd-card small,.bd-card header a,.bd-med a,.bd-card .pj-filter,
+.pj-row small,eric-status small,#es-msg{font-size:13px;font-weight:500}
+.bd-note,.bd-links a,.bd-agents>div,.es-line,.es-link{font-size:14px}
+.bd-card .bd-done{color:var(--ink-2);text-decoration-thickness:1px}
+:root[data-wall=photo] :is(.bd-title>div:first-child,.bd-title .btn:not(.primary),.ph){
+  background:var(--glass-bg-strong);border-radius:16px;
+}
+:root[data-wall=photo] :is(.bd-title>div:first-child,.ph){padding:9px 16px}
+:root[data-wall=photo] .bd-title .btn:not(.primary){border-radius:99px}
+:root[data-wall=photo] .card{
+  text-shadow:0 0 3px var(--type-halo),0 1px 1px var(--type-halo);
+}
+:root[data-wall=photo] .card :is(.btn,.badge,.pill){text-shadow:none}
+:root[data-theme=light][data-wall=photo]{
+  --ink:#192b3c;--ink-2:#354b60;--ink-3:#354b60;--accent:#0055a5;--accent-hover:#004482;--sans:"PingFang SC",-apple-system,sans-serif;
+}
+:root[data-theme=dark][data-wall=photo] .card{--accent:#cceaff}
+@media(max-width:600px){
+  .bd-card small,.pj-row small,.bd-card header a{font-size:12px}
+  .bd-card h2,.es-head h2{font-size:17px}
+  .bd-title>div{max-width:100%}
+}
+:root[data-theme=light][data-wall=photo] :is(h1,h2,h3,.card-h){color:#0f1e33}
+:root[data-theme=light][data-wall=photo] .bd-card .bd-edit{font-weight:500}
+:root[data-theme=light][data-wall=photo] .bd-card .bd-done{color:#526578}
+:root[data-theme=light][data-wall=photo] .btn.primary{background:#0055a5;border-color:#0055a5}
+
+.bd-work-more{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px;color:var(--ink-2)}
+.bd-work-more a{margin-left:auto}
+.bd-work-more button[data-work-toggle]{color:var(--accent);padding:5px 8px;background:var(--accent-soft);border-radius:8px}
+.bd-work-more button[data-work-toggle]:hover{background:var(--press)}

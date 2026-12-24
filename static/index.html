@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eric Studio · 个人工作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/organize.css">
+<link rel="stylesheet" href="/css/board.css">
+<link rel="stylesheet" href="/css/projects.css">
+<link rel="stylesheet" href="/css/glass.css">
+<style>
+nav,main{width:min(1140px,94vw);margin:0 auto}
+nav{display:flex;align-items:center;gap:10px;padding:24px 0;flex-wrap:wrap}
+nav strong{font-size:18px;letter-spacing:-.6px;margin-right:auto}
+main{padding-bottom:60px}
+#notice:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--ground);border-radius:24px;padding:10px 20px;z-index:120}
+@media(max-width:600px){nav{gap:6px}nav strong{width:100%}.modal-bg{padding:6px}.bd-title{flex-wrap:wrap}}
+</style>
+<link rel="stylesheet" href="/css/processes.css">
+<link rel="stylesheet" href="/css/desktop-video.css">
+</head>
+<body>
+<div class="app">
+<nav><strong>Eric Studio</strong><a class="btn" href="#dashboard">中控台</a><a class="btn" href="#projects">开发</a><a class="btn" href="#work">工作</a>
+<button class="btn" id="theme">深浅色</button><button class="btn" id="wall">背景</button></nav>
+<main></main>
+</div>
+<div id="notice" role="status"></div>
+<script src="/js/icons.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/organize.js"></script>
+<script src="/js/board.js"></script>
+<script src="/js/projects.js"></script>
+<script src="/js/wallpaper.js"></script>
+<script src="/js/glass.js"></script>
+<script src="/js/processes.js"></script>
+<script>
+PS.organize.init().then(PS.route);
+PS.api('GET','/api/features').then(({mac,video})=>{
+  function add(label, action) {
+    const button = document.createElement('button');
+    button.className = 'btn';
+    button.textContent = label;
+    button.onclick = action;
+    document.querySelector('nav').append(button);
+  }
+  if(mac) add('进程管理', () => PS.processes());
+  if(video) {
+    const script = document.createElement('script');
+    script.src = '/js/desktop-video.js';
+    script.onload = () => add('动态壁纸', () => PS.desktopVideo());
+    document.head.append(script);
+  }
+});
+</script>
+</body></html>

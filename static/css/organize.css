@@ -1,0 +1,38 @@
+.org-top,.org-tools,.org-bin{display:flex;align-items:center;gap:7px}
+.org-top{flex-wrap:wrap}
+.org-bin{padding:12px 0;border-bottom:1px solid var(--line-soft);gap:14px}
+.org-bin small{color:var(--ink-2)}
+.org-bin>span{flex:1;overflow-wrap:anywhere}
+.org-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:15px}
+.org-options label{background:var(--sunk);padding:10px;border-radius:9px;cursor:pointer}
+.org-options input{accent-color:var(--accent);margin-right:6px}
+.bd-grid:not(.bd-full) eric-status{display:contents}
+.bd-grid [data-scope=cards][hidden]{display:none!important}
+.bd-grid:not(.bd-full) :is(#es-msg,.es-detail){order:30}
+.bd-grid [data-scope=cards] :is(header,.es-head){gap:7px;flex-wrap:wrap}
+.bd-grid [data-scope=cards] .es-head h2{margin-right:auto}
+.bd-grid .bd-item{gap:7px}
+.org-tools,.bd-links span.org-tools{display:inline-flex;gap:2px;flex:none}
+button.org-btn,.bd-card button.org-btn{background:transparent;border:0;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);border-radius:7px;width:26px;height:26px;flex:none;padding:0;cursor:pointer;transition:opacity .15s,background .15s}
+button.org-btn svg{width:15px;height:16px;pointer-events:none}
+button.org-btn.org-move{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+button.org-btn.org-move:active{cursor:grabbing}
+button.org-btn:hover,button.org-btn:focus-visible{background:var(--hover);color:var(--accent)}
+button.org-btn.org-delete:hover,button.org-btn.org-delete:focus-visible{background:rgba(224,69,62,.1);color:#e3544e}
+.org-dragging{opacity:.56}
+.org-target{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+@media(hover:hover){
+ [data-scope]:not(:hover):not(:focus-within)>.org-tools,.bd-grid .card:not(:hover):not(:focus-within) .org-hide{opacity:0}
+ .org-tools{transition:opacity .15s}
+}
+.working-row[data-oid]{flex-wrap:wrap;gap:6px}
+.working-row[data-oid]>.sub{max-width:25%;overflow:hidden;text-overflow:ellipsis}
+.working-row[data-oid]>b{flex-basis:110px}
+#lcFilterSeg{max-width:100%;flex-wrap:wrap}
+.bd-links [data-oid]{min-width:0}
+@media(max-width:1080px){
+ .bd-item .bd-edit{align-items:flex-start;flex-direction:column;gap:3px}
+ .bd-item .bd-edit span{max-width:100%}
+ .bd-title{flex-wrap:wrap}
+ .bd-grid [data-scope=cards]{padding:15px}
+}

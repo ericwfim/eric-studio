@@ -1,0 +1,20 @@
+.lg-menu:has(#desktopMenu){max-height:calc(100dvh - 94px);overflow-y:auto}
+#dv-drop,#dv-hint{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:26px 12px;border:1.5px dashed var(--accent-line);
+  border-radius:18px;background:var(--accent-soft);color:var(--ink);
+  text-align:center;font:inherit;width:100%;cursor:pointer;
+}
+#dv-drop:hover,#dv-drop.dragging{border-color:var(--accent)}
+#dv-drop svg,#dv-hint svg{width:32px;height:32px;color:var(--accent)}
+#dv-drop strong{font-size:16px}
+#dv-summary{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+#dv-state{color:var(--accent);font-weight:600;flex-shrink:0}
+#dv-name{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#dv-info{font-size:13px;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}
+#dv-info.error{color:var(--danger,#bc4432)}
+#dv-hint{position:fixed;inset:12px;width:auto;pointer-events:none;z-index:99999;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:var(--glass-bg-strong);font-size:20px;border-color:var(--accent)}
+.dv-panel .modal-f{flex-wrap:wrap}
+.dv-panel button[hidden]{display:none}
